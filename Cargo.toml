@@ -1,0 +1,14 @@
+[package]
+name = "rslock"
+version = "0.1.0"
+edition = "2024"
+description = "simple screen locker for X, a Rust port of vincent's slock fork"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+x11 = { version = "2.21", features = ["xlib", "xrandr", "xft", "xinerama", "dpms"] }
+
+[profile.release]
+lto = true
+strip = true

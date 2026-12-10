@@ -1,0 +1,63 @@
+# rslock settings. Copy to ~/.config/rslock/rslock.toml (or
+# $XDG_CONFIG_HOME/rslock/rslock.toml) and change what you like; anything left
+# out keeps the value shown here. Unknown keys and bad values are errors.
+
+# Colors
+color_foreground = "#ffffff"
+color_init = "#2d2d2d"
+color_input = "#005577"
+color_inputalt = "#227799"
+color_failed = "#CC3333"
+color_caps = "red"
+color_pam = "#9400D3"
+
+# treat a cleared input like a wrong password (color)
+failonclear = true
+
+# blur radius, 0 turns blur off
+blurradius = 0
+
+# pixelation size, 0 or 1 turns pixelation off
+pixelsize = 8
+
+# time in seconds to cancel lock with mouse movement or keyboard input
+timetocancel = 3
+
+# icon and font that will be used; "\uf023" is Font Awesome's lock. The icon
+# is drawn in the color for the input state, "" draws none.
+icon_font = "FontAwesome:size=92"
+display_icon = "\uf023"
+
+# text and font that will be used; -m overrides display_text. "\n" starts a
+# new line, leading "\t"s indent it
+text_font = "Sans:size=20"
+display_text = "Type password to unlock"
+
+# background image. Leave empty to use a screenshot
+bgimage = ""
+
+# number of failed password attempts until failcommand is executed,
+# 0 to disable
+failcount = 10
+
+# command run with sh -c, as you, after failcount failed password attempts
+# and after each one after that
+failcommand = "shutdown -h now"
+
+# true: keys that type nothing (Shift, Ctrl+C...) are ignored, instead of
+# counting as a cleared input for failonclear
+controlkeyclear = false
+
+# turn off monitor after a set timeout while locked; your DPMS settings
+# are put back on unlock
+enabledpms = true
+
+# time in seconds before the monitor shuts down, at most 65535
+monitortime = 30
+
+# check the password through PAM (as you) instead of the shadow file;
+# color_pam shows while it checks
+enablepam = false
+
+# PAM service that's used for authentication, a file in /etc/pam.d
+pam_service = "login"

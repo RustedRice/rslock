@@ -1,0 +1,77 @@
+.Dd December 8, 2026
+.Dt RSLOCK 1
+.Os
+.Sh NAME
+.Nm rslock
+.Nd simple X screen locker
+.Sh SYNOPSIS
+.Nm
+.Op Fl v
+.Op Fl m Ar message
+.Op Ar cmd Op Ar arg ...
+.Sh DESCRIPTION
+.Nm
+locks every X screen until you type your password and press Return.
+If provided,
+.Ar cmd
+is executed, as you, after the screen has been locked.
+.Pp
+Escape or Ctrl+U clears the input, BackSpace erases one character.
+Mouse or key input within
+.Cm timetocancel
+seconds of locking unlocks again without a password.
+After
+.Cm failcount
+failed attempts
+.Cm failcommand
+runs, as you, and again after each attempt after that.
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl m Ar message
+Show
+.Ar message
+instead of
+.Cm display_text .
+.It Fl v
+Print version information to stdout and exit.
+.El
+.Pp
+.Nm
+has to be installed setuid root
+.Pq Ic sudo make install
+to read your shadow entry and keep the OOM killer away from itself.
+It then runs as
+.Dq nobody .
+With
+.Cm enablepam
+the password is checked through PAM by a helper running as you.
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa $XDG_CONFIG_HOME/rslock/rslock.toml
+Settings, read if it exists.
+.Ev XDG_CONFIG_HOME
+defaults to
+.Pa ~/.config .
+Unknown keys and bad values are errors.
+.It Pa /usr/local/share/doc/rslock/rslock.toml
+Every setting with its default, to copy and edit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Lock the screen, then suspend:
+.Pp
+.Dl $ rslock systemctl suspend
+.Sh SECURITY CONSIDERATIONS
+To make sure a locked screen can not be bypassed by switching VTs
+or killing the X server with Ctrl+Alt+Backspace, it is recommended
+to disable both in
+.Xr xorg.conf 5
+for maximum security:
+.Bd -literal
+Section "ServerFlags"
+	Option "DontVTSwitch" "True"
+	Option "DontZap"      "True"
+EndSection
+.Ed
